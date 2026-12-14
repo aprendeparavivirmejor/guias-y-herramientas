@@ -35,23 +35,27 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 <p>Anota los cambios que has notado y elige qué quieres preguntarle a tu médico. Puedes imprimir tus notas o guardarlas como PDF.</p>
 <div class="action"><a class="button" data-download="menopausia" href="https://drive.google.com/uc?export=download&amp;id=1lPgEru_nGy8FbSAabqwnytZZ4JG9pDOp">Descargar la app</a><a class="alt" href="https://prepara-tu-consulta-galileo.antonio-fern-7372.chatgpt.site">Abrir en el navegador</a></div>
 </article>
+<article class="card" id="401k" aria-labelledby="tit-401k">
+<span class="badge">Jubilación · PDF</span>
+<h2 id="tit-401k">Guía 401(k): paso a paso</h2>
+<p>Una lista para llamar a tu plan, pedir un traspaso y saber qué revisar si ya recibiste el dinero. PDF gratis, sin registro.</p>
+<div class="action"><a class="button" data-download="401k" href="./Guia_gratis_401k_paso_a_paso.pdf" download>Descargar la guía (PDF)</a></div>
+</article>
 </div>
-<details class="instructions"><summary>Cómo abrir el archivo descargado</summary><p>Es un archivo HTML. En computadora, abre la carpeta Descargas y ábrelo en Chrome o Edge. En el teléfono, busca el archivo en Descargas y ábrelo en el navegador si tu dispositivo lo permite. Para «Prepara tu consulta» también puedes usar el botón «Abrir en el navegador».</p><p><strong>Tus notas se quedan en tu dispositivo.</strong> Las apps no envían lo que escribes a Drive, al canal ni al Seguro Social. Son herramientas educativas, no sustituyen una consulta profesional.</p></details>
+<details class="instructions"><summary>Cómo abrir el archivo descargado</summary><p>Las apps se descargan como archivos HTML; la guía 401(k) se abre como PDF. En computadora, para abrir una app, abre la carpeta Descargas y ábrelo en Chrome o Edge. En el teléfono, busca el archivo en Descargas y ábrelo en el navegador si tu dispositivo lo permite. Para «Prepara tu consulta» también puedes usar el botón «Abrir en el navegador».</p><p><strong>Tus notas se quedan en tu dispositivo.</strong> Las apps no envían lo que escribes a Drive, al canal ni al Seguro Social. Son herramientas educativas, no sustituyen una consulta profesional.</p></details>
 </main>
 <footer><div class="wrap"><a href="https://www.youtube.com/channel/UCz339MGo-ir_egKSXqubVlQ">Ver el canal en YouTube</a></div></footer>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
-  const apps = ['seguro-social','menopausia'];
+  const apps = ['seguro-social','menopausia','401k'];
   const placements = ['descripcion','comentario'];
-  const ref = ['medicare','menopausia'].includes(params.get('video')) ? params.get('video') : 'directo';
+  const ref = ['medicare','menopausia','401k'].includes(params.get('video')) ? params.get('video') : 'directo';
   const placement = placements.includes(params.get('origen')) ? params.get('origen') : 'directo';
   const app = apps.includes(params.get('app')) ? params.get('app') : null;
   const cards = document.querySelector('.cards');
   if (app) {
-    const other = apps.find(x => x !== app);
     const featured = document.getElementById(app);
-    const secondary = document.getElementById(other);
     cards.prepend(featured);
     featured.classList.add('featured');
     const all = document.createElement('a');
@@ -59,7 +63,7 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
     all.textContent = 'Ver todas las herramientas';
     all.href = '?'; 
     featured.querySelector('.action').append(all);
-    secondary.hidden = true;
+    apps.filter(x => x !== app).forEach(x => { document.getElementById(x).hidden = true; });
   }
   // Integration point only: this event stays in the page. No analytics provider is enabled.
   const signal = (name, resource) => window.dispatchEvent(new CustomEvent('canal:metrica', {
@@ -71,3 +75,4 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 </script>
 </body>
 </html>
+

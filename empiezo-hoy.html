@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compara en familia dos edades para comenzar a invertir. Simula aportes, inflación y metas sin enviar tus datos.">
+<title>¿Y si empiezo hoy? | Aprende para vivir mejor</title>
+<style>
+:root{color-scheme:dark;--bg:#0d2021;--surface:#112b2d;--panel:#173638;--stroke:#365557;--fg:#faf1dc;--muted:#bed1ca;--mint:#82e5b5;--gold:#f5c878;--loss:#ff9b8e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}a{color:var(--mint);text-underline-offset:3px}button,input,select{font:inherit}button,input,select{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 36px);margin:auto}.mast{border-bottom:1px solid var(--stroke);font-size:.84rem;letter-spacing:.1em;font-weight:700;color:var(--gold);padding:15px 0}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}.mast a{text-decoration:none;color:inherit}.pill{letter-spacing:0;border:1px solid var(--stroke);border-radius:24px;padding:4px 11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.hero{padding:34px 0 24px}.eyebrow{margin:0 0 6px;color:var(--gold);font-size:.83rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(2.6rem,6.7vw,5rem)/.98 Georgia,serif;letter-spacing:-.06em;margin-bottom:14px}h2{letter-spacing:-.035em;line-height:1.16}h3{font-size:1.04rem;margin-bottom:10px}.intro{color:var(--muted);margin:0;max-width:68ch}
+.work{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--surface);border:1px solid var(--stroke);border-radius:18px;padding:20px;min-width:0}.card section+section{border-top:1px solid var(--stroke);padding-top:14px;margin-top:14px}
+.card h2{margin-bottom:12px}.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}.controls h2{font-size:1.34rem}.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--stroke);padding:4px;border-radius:13px;margin-bottom:14px}.seg label{cursor:pointer;display:block}.seg input{position:absolute;opacity:0;width:1px}.seg span{display:grid;place-items:center;border-radius:9px;min-height:39px;text-align:center;font-size:.88rem;font-weight:700;padding:3px 5px;color:var(--muted)}.seg input:checked+span{background:var(--mint);color:#0c3024}.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.control{margin-bottom:12px}.labelrow{display:flex;align-items:center;gap:8px;justify-content:space-between}.labelrow label{font-size:.91rem;line-height:1.25;font-weight:650}.num,.sel{border:1px solid var(--stroke);border-radius:8px;background:var(--panel);min-height:41px;padding:6px 8px}.num{width:102px;text-align:right}input[type=range]{width:100%;accent-color:var(--mint);margin:0;min-height:26px;cursor:pointer}input[type=range]:disabled,input:disabled{opacity:.42;cursor:not-allowed}.hint{color:var(--muted);font-size:.83rem;margin:1px 0 7px}.double{display:grid;grid-template-columns:minmax(0,1fr) 102px;gap:8px}.button{cursor:pointer;border:1px solid var(--stroke);background:var(--panel);border-radius:9px;min-height:40px;padding:7px 12px;font-size:.85rem;font-weight:700}.button:hover{border-color:var(--mint)}.btns{display:flex;gap:7px;flex-wrap:wrap}.btns button{min-height:36px}.gold{color:var(--gold)}.mint{color:var(--mint)}
+.results h2{font:700 clamp(1.55rem,3.7vw,2.5rem)/1 Georgia,serif;margin:3px 0 8px}.results .seg{width:min(100%,320px);margin-bottom:4px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.stat{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:12px 13px;min-width:0}.stat h3{margin:0;color:var(--muted);font-size:.88rem}.money{font-size:clamp(1.15rem,3.6vw,2.1rem);font-weight:800;line-height:1.15;word-break:break-word;margin:4px 0}.small{font-size:.85rem;color:var(--muted);margin:0}.chart{display:grid;gap:13px;margin:13px 0}.chartlabels{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.chartlabels span{font-size:.9rem;font-weight:670}.track{display:flex;background:#0d2324;border:1px solid var(--stroke);border-radius:9px;overflow:hidden;height:31px;margin:3px 0}.barc{background:var(--gold)}.barg{background:var(--mint)}.barl{background:repeating-linear-gradient(135deg,var(--loss) 0 4px,#9b524e 4px 7px)}.barg,.barc,.barl{transition:width .17s ease-out}.legend{display:flex;gap:13px;color:var(--muted);flex-wrap:wrap;font-size:.82rem;margin:0 0 10px}.legend i{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:5px}.note{border-left:3px solid var(--gold);background:#132f31;border-radius:0 9px 9px 0;padding:10px 12px;font-size:.86rem;margin-bottom:14px}.tablewrap{overflow-x:auto}.tablewrap:focus-visible{outline:2px solid var(--gold)}table{width:100%;border-collapse:collapse;font-size:.87rem}.tablewrap th,.tablewrap td{padding:8px 5px;border-bottom:1px solid var(--stroke);text-align:right;white-space:nowrap}.tablewrap th:first-child{text-align:left}.tablewrap thead{color:var(--muted)}summary{cursor:pointer;font-weight:700;line-height:1.3;margin-bottom:6px}details{margin-top:12px}.about{border-top:1px solid var(--stroke);margin-top:18px;padding:16px 0 26px}.about p{max-width:76ch}.tr{color:var(--muted)}.stops{display:grid;gap:5px}#jump{display:none}@media(max-width:835px){#jump{display:inline-flex}}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:835px){.work{grid-template-columns:minmax(0,1fr)}.controls{order:2}.results{order:1}.hero{padding:26px 0 20px}.wrap{width:min(1180px,100% - 24px)}.card{padding:15px}.mast .pill{font-size:.73rem}.chart{gap:9px}}
+@media(max-width:385px){.mast .pill{display:none}.stat{padding:9px}.money{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{*{color:#111!important}body,.card,.stat,.note{background:white!important}.barc,.barg,.barl{print-color-adjust:exact}.mast,.hero{padding:8px 0}.controls,.no-print,.results .seg{display:none!important}.work{display:block}.results{border:0}.about{font-size:12pt}.wrap{width:100%}}
+
+.help-trigger{display:inline-grid;place-items:center;flex:0 0 35px;width:35px;height:36px;padding:0;border:0;background:none;color:var(--gold);vertical-align:middle;cursor:pointer;border-radius:8px}
+.help-trigger span{display:grid;place-items:center;border:1px solid #9c855a;border-radius:50%;width:23px;height:23px;font-size:.91rem;line-height:1;font-weight:800;pointer-events:none}
+.help-trigger:hover span,.help-trigger[aria-expanded=true] span{background:var(--gold);border-color:var(--gold);color:#172821}
+.help-trigger:focus-visible{outline-offset:0}.with-help{display:flex;align-items:center;gap:2px;min-width:0;flex:1}.with-help label{min-width:0}.with-help .help-trigger{margin-left:0}.labelrow .num{flex:0 0 96px;width:96px}
+.seg .helpCell{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:1px}.seg .help-trigger{width:32px;flex-basis:32px;height:38px}.seg .help-trigger span{min-height:0;padding:0;background:none;color:var(--gold);width:22px;height:22px;border-radius:50%}.seg .help-trigger:hover span,.seg .help-trigger[aria-expanded=true] span{background:var(--gold);color:#172821}
+.help-box{border-left:3px solid var(--gold);background:var(--bg);border-radius:0 9px 9px 0;padding:9px 11px;margin:5px 0 10px;color:var(--fg);font-size:.88rem;line-height:1.45}.help-box p{margin:0}.help-box[hidden]{display:none}.help-box.hover-help{position:fixed;z-index:25;margin:0;width:min(315px,calc(100vw - 24px));box-shadow:0 8px 30px #0009;border:1px solid var(--stroke);border-left:3px solid var(--gold);pointer-events:none}.quick-pair{display:inline-flex;align-items:center;gap:1px}.goal-label{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.result-help{width:100%}
+@media(max-width:450px){.help-trigger{width:40px;height:40px;flex-basis:40px}.seg .helpCell{grid-template-columns:minmax(0,1fr) 39px}.seg .help-trigger{width:39px;height:40px}.labelrow .num{flex-basis:88px;width:88px}}
+@media print{.help-trigger,.help-box{display:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a href="https://www.youtube.com/channel/UCz339MGo-ir_egKSXqubVlQ">APRENDE PARA VIVIR MEJOR</a><span class="pill">Sin registro</span></div></header>
+<main class="wrap">
+<div class="hero"><p class="eyebrow">Calculadora familiar de inversión</p><h1>¿Y si empiezo hoy?</h1><p class="intro">Compara dos edades de inicio. Descubre cuánto pondrías tú, cuánto podría crecer y qué compraría ese dinero en el futuro.</p></div>
+<div class="work">
+<form class="card controls" id="controls" novalidate>
+<h2>Arma tus escenarios</h2>
+<div class="seg" role="group" aria-label="Modo de cálculo"><label><input type="radio" name="mode" value="project" checked><span>Proyectar saldo</span></label><label><input type="radio" name="mode" value="goal"><span>Calcular aporte</span></label></div>
+<section aria-label="Edades y aportes"><div id="age-controls"></div><div class="btns"><button class="button" type="button" id="quick18">Comparar con 18</button><button class="button" type="button" id="reset">Ejemplo del video</button></div><div id="goalControls" hidden><div id="goalAmount"></div><label for="goalType">Tipo de meta</label> <select class="sel" id="goalType"><option value="nom">Dólares futuros</option><option value="real">Dólares de hoy</option></select><p class="hint">Calcula cuánto aportar al final de cada mes para llegar a la meta a la edad elegida.</p></div></section>
+<section aria-label="Rendimiento e inflación"><h3>Rendimiento e inflación</h3><div id="market-controls"></div>
+<div class="control"><div class="labelrow"><label for="current">Inflación actual (%)</label><input class="num" type="number" inputmode="decimal" id="current" min="-5" max="20" step=".1" placeholder="Opcional"></div><p class="hint">Solo referencia. Si quieres usarla como supuesto futuro, cópiala.</p><button type="button" id="useCurrent" class="button" disabled>Copiar a la inflación futura</button></div>
+</section>
+</form>
+<section class="card results" aria-labelledby="outTitle">
+<div class="rh"><div><p class="eyebrow">Comparación</p><h2 id="outTitle">Dos edades, dos resultados</h2><p class="small" id="atAge"></p></div><div class="seg" role="group" aria-label="Cómo ver las cifras"><label><input type="radio" name="view" value="nom" checked><span>Saldo futuro</span></label><label><input type="radio" name="view" value="real"><span>Dólares de hoy</span></label></div></div>
+<div class="btns no-print"><button type="button" class="button" id="jump">Cambiar edades y aportes</button></div><div class="cards" id="cards"></div>
+<div id="chart" class="chart" aria-label="Barras comparativas"></div>
+<div class="legend"><span><i class="barc"></i>Aportado</span><span><i class="barg"></i>Crecimiento</span><span id="lossLegend" hidden><i class="barl"></i>Pérdida estimada</span></div>
+<p id="explain" class="note"></p>
+<p class="small" id="goalInfo"></p>
+<details><summary>Ver la tabla por edades</summary><div class="tablewrap" role="region" aria-label="Tabla de resultados" tabindex="0"><table><thead><tr><th scope="col">Edad</th><th scope="col">Escenario A</th><th scope="col">Escenario B</th></tr></thead><tbody id="ageTable"></tbody></table></div></details>
+<div class="btns no-print" style="margin-top:14px"><button type="button" class="button" id="print">Imprimir / guardar PDF</button></div>
+</section>
+</div>
+<section class="about" aria-label="Supuestos y privacidad"><details><summary>Cómo se calcula</summary><p class="small">Se empieza con US$0. Los aportes son fijos, se hacen al final de cada mes y no suben con la inflación. El rendimiento es una tasa anual efectiva hipotética con reinversión de dividendos; no se simulan caídas ni años distintos. No se descuentan impuestos ni comisiones. El poder de compra se calcula desde la edad de inicio más temprana de las dos, la misma fecha base para ambos escenarios. Si la meta está en dólares de hoy, se convierte al valor futuro antes de calcular el aporte mensual.</p><p class="small">Todas las cantidades están en dólares de EE. UU. Esto es educación, no una predicción ni una recomendación de inversión. Puedes perder dinero. Consulta también la <a href="https://www.investor.gov/financial-tools-calculators/calculators/calculadora-de-interes-compuesto">calculadora educativa de Investor.gov</a>.</p></details><p class="small"><strong>Privacidad:</strong> el cálculo se hace en tu navegador. No se guardan ni envían tus cifras. El archivo funciona sin internet.</p></section>
+</main>
+<script id="model">
+const model=(()=>{
+ const annual=(rate)=>Math.log1p(rate/100);
+ const factor=(n,rate)=>{let l=annual(rate)/12;return Math.abs(l)<1e-12?n:Math.expm1(n*l)/Math.expm1(l);};
+ const discount=(n,inf)=>Math.exp(annual(inf)*n/12);
+ const future=(amount,start,end,rate)=>amount*factor(Math.max(0,end-start),rate);
+ const goalAt=(goal,end,base,inf,kind)=>kind==='real'?goal*discount(Math.max(0,end-base),inf):goal;
+ const need=(goal,start,end,rate,inf,kind,base)=>{let f=factor(Math.max(0,end-start),rate);return f>0?Math.ceil((goalAt(goal,end,base,inf,kind)/f-1e-9)*100)/100:null;};
+ const crossing=(amount,start,rate,goal,inf,kind,base,limit=120*12)=>{if(!(goal>0)||!(amount>0))return null;for(let age=start+1;age<=limit;age++){if(future(amount,start,age,rate)>=goalAt(goal,age,base,inf,kind))return age;}return null;};
+ const realRate=(ret,inf)=>((1+ret/100)/(1+inf/100)-1)*100;
+ const invested=(amount,start,end,base,inf,view)=>{let n=Math.max(0,end-start);if(view!=='real')return n*amount;return amount*factor(n,-inf/(1+inf/100))/discount(Math.max(0,start-base)+1,inf);};
+ return {factor,discount,future,need,crossing,realRate,invested};
+})();
+</script>
+<script>
+'use strict';
+const init={a:12,b:25,end:58,months:1,monthly:100,goal:1000000,ret:10,inf:3};
+const defs={
+ a:['Escenario A · edad de inicio',0,99,1,99],b:['Escenario B · edad de inicio',0,99,1,99],end:['Edad a la que comparas',1,119,1,119],months:['Meses adicionales',0,11,1,11],monthly:['Aporte mensual (US$)',0,100000,1,1500],goal:['Meta (US$)',1,100000000,1,2000000],ret:['Rendimiento anual supuesto (%)',-20,25,.1,25],inf:['Inflación futura estimada (%)',-5,20,.1,20]
+};
+const $=id=>document.getElementById(id);
+const html=(key)=>{const [label,min,max,step,slider]=defs[key];return '<div class="control" id="row-'+key+'"><div class="labelrow"><label for="'+key+'">'+label+'</label><input class="num" id="'+key+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+step+'" value="'+init[key]+'"></div><input id="'+key+'-slide" type="range" aria-label="'+label+' (deslizador)" min="'+min+'" max="'+slider+'" step="'+step+'" value="'+init[key]+'"></div>';};
+$('age-controls').innerHTML=['a','b','end','months','monthly'].map(html).join('');$('goalAmount').innerHTML=html('goal');$('market-controls').innerHTML=['ret','inf'].map(html).join('');
+const cash=new Intl.NumberFormat('es-US',{style:'currency',currency:'USD',maximumFractionDigits:0});const cent=new Intl.NumberFormat('es-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});const percent=new Intl.NumberFormat('es-US',{maximumFractionDigits:1});
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function value(k){const [_,lo,hi,step]=defs[k], n=$(k).valueAsNumber;return Number.isFinite(n)?clamp(Math.round(n/step)*step,lo,hi):init[k];}
+function put(k,v){$(k).value=String(Number(v.toFixed(2)));$(k+'-slide').value=String(v);}
+function text(k,v){$(k).textContent=v;}
+function age(n){let y=Math.floor(n/12),m=n%12;return y+' '+(y===1?'año':'años')+(m?' y '+m+' '+(m===1?'mes':'meses'):'');}
+function read(){const v=Object.fromEntries(Object.keys(defs).map(k=>[k,value(k)]));v.final=v.end*12+v.months;v.first=Math.min(v.a,v.b)*12;v.mode=document.querySelector('[name=mode]:checked').value;v.view=document.querySelector('[name=view]:checked').value;v.kind=$('goalType').value;return v;}
+function render(){
+ const v=read(), isReal=v.view==='real', goal=v.mode==='goal';$('goalControls').hidden=!goal;$('row-monthly').hidden=goal;const now=$('current').valueAsNumber;$('useCurrent').disabled=!Number.isFinite(now)||now<-5||now>20;
+ text('atAge','A los '+age(v.final)+' · Base común: edad '+Math.min(v.a,v.b)+' · '+(isReal?'poder de compra':'dólares futuros'));
+ const sc=[v.a,v.b].map((start,i)=>{
+  const s=start*12, label=(i===0?'A':'B')+' · Desde los '+start;
+  const amount=goal?model.need(v.goal,s,v.final,v.ret,v.inf,v.kind,v.first):v.monthly;
+  const valid=v.final>s;
+  const balNom=valid && amount!==null?model.future(amount,s,v.final,v.ret):null;
+  const real=balNom===null?null:balNom/model.discount(v.final-v.first,v.inf);
+  const display=isReal?real:balNom;
+  const contrib=display===null?0:model.invested(amount,s,v.final,v.first,v.inf,v.view);
+  const reach=!goal && valid?model.crossing(v.monthly,s,v.ret,1000000,v.inf,'nom',v.first):null;
+  return {s,label,amount,display,balNom,real,contrib,reach,valid};
+ });
+ $('cards').innerHTML=sc.map((x,i)=>{
+  const other=isReal?x.balNom:x.real, shown=goal?(x.amount===null?'No aplica':cent.format(x.amount)):x.display===null?'No aplica':cash.format(x.display);
+  return '<article class="stat"><h3>'+x.label+'</h3><p class="money '+(i===0?'mint':'gold')+'">'+shown+'</p><p class="small">'+(!x.valid?'La edad final debe ser mayor.':goal?'al mes · Saldo: '+cash.format(x.display):isReal?'Saldo futuro: '+cash.format(other):'En dólares de hoy: '+cash.format(other))+'</p></article>';
+ }).join('');
+ const scale=Math.max(1,...sc.flatMap(x=>[x.display??0,x.contrib]));let showLoss=false;
+ $('chart').innerHTML=sc.map(x=>{
+  if(x.display===null)return '';
+  const cg=x.display-x.contrib, keep=Math.min(x.display,x.contrib);showLoss||=cg < -.01;
+  const w=n=>100*Math.max(0,n)/scale;
+  return '<div><div class="chartlabels"><span>'+x.label+'</span><span>'+cash.format(x.display)+'</span></div><div class="track" role="img" aria-label="Aportes '+cash.format(x.contrib)+(cg<0?', pérdida ':', crecimiento ')+cash.format(Math.abs(cg))+'"><span class="barc" style="width:'+w(keep)+'%"></span><span class="'+(cg<0?'barl':'barg')+'" style="width:'+w(Math.abs(cg))+'%"></span></div><p class="small">'+cash.format(x.contrib)+' aportados · '+cash.format(Math.abs(cg))+(cg<0?' de pérdida estimada':' de crecimiento estimado')+'</p></div>';
+ }).join('');
+ $('lossLegend').hidden=!showLoss;
+ text('explain',percent.format(v.ret)+'% anual supuesto y '+percent.format(v.inf)+'% de inflación futura equivalen a '+percent.format(model.realRate(v.ret,v.inf))+'% de rendimiento anual real. La inflación actual no cambia la proyección a menos que la copies.');
+ text('goalInfo',goal?'Meta: '+cash.format(v.goal)+(v.kind==='real'?' en dólares de hoy.':' en dólares futuros.')+' Los aportes se redondean hacia arriba al centavo.':'Primer millón en dólares futuros: '+sc.map((x,i)=>(i===0?'A: ':'B: ')+(!x.valid?'no aplica':x.reach===null?'no se alcanza antes ni a los 120 años':age(x.reach))).join(' · ')+'.');
+ const from=Math.min(v.first,v.final);const ages=new Set([from,v.final]);for(let y=Math.ceil(from/120)*120;y<=v.final;y+=120)ages.add(y);for(const x of sc)if(x.s<=v.final)ages.add(x.s);
+ $('ageTable').innerHTML=[...ages].sort((a,b)=>a-b).map(y=>'<tr><th scope="row">'+age(y)+'</th>'+sc.map(x=>{if(y<x.s||!x.valid||x.amount===null)return '<td>—</td>';const n=model.future(x.amount,x.s,y,v.ret);return '<td>'+cash.format(isReal?n/model.discount(y-v.first,v.inf):n)+'</td>';}).join('')+'</tr>').join('');
+}
+for(const key of Object.keys(defs)){
+ $(key).addEventListener('input',()=>{$(key+'-slide').value=value(key);render();});
+ $(key).addEventListener('change',()=>{put(key,value(key));render();});
+ $(key+'-slide').addEventListener('input',e=>{put(key,e.target.valueAsNumber);render();});
+}
+$('controls').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('input[type=radio],#goalType,#current').forEach(x=>x.addEventListener('input',render));
+$('useCurrent').addEventListener('click',()=>{if(!$('useCurrent').disabled){put('inf',clamp($('current').valueAsNumber,-5,20));render();}});
+$('quick18').addEventListener('click',()=>{put('b',18);render();});
+$('reset').addEventListener('click',()=>{Object.entries(init).forEach(([k,v])=>put(k,v));$('current').value='';$('goalType').value='nom';document.querySelector('[name=mode][value=project]').checked=true;document.querySelector('[name=view][value=nom]').checked=true;render();});
+$('jump').addEventListener('click',()=>$('a').focus());
+$('print').addEventListener('click',()=>window.print());
+render();
+</script>
+
+<script id="help-controls">
+(()=>{
+ const q=s=>document.querySelector(s);
+ let active=null;
+ const clearHover=()=>{if(active?.mode==='hover')active.close();};
+ window.addEventListener('scroll',clearHover,{capture:true,passive:true});window.addEventListener('resize',clearHover);
+ const copy={
+  a:['Edad de inicio A','Es la edad a la que empiezan los aportes del primer escenario. En el ejemplo, empiezan al cumplir 12 años.'],
+  b:['Edad de inicio B','Es la edad a la que empiezan los aportes del segundo escenario. Pon una edad distinta para ver qué cambia si esperas.'],
+  end:['Edad a la que comparas','Los dos escenarios se comparan a la misma edad. Debe ser mayor que las edades de inicio para que haya tiempo de aportar.'],
+  months:['Meses adicionales','Suma estos meses a la edad final. Si pones 58 años y 1 mes, el resultado incluye ese mes extra. Usa 0 para comparar justo en tu cumpleaños.'],
+  monthly:['Aporte mensual','Es lo que pones de tu bolsillo cada mes en ambos escenarios. El cálculo supone que aportas al final del mes y que esa cantidad no cambia con el tiempo.'],
+  ret:['Rendimiento anual supuesto','Es cuánto supones que cambia tu inversión en un año antes de la inflación. El 10% del ejemplo incluye la reinversión de dividendos. No es un rendimiento garantizado; también puedes probar una tasa negativa.'],
+  inf:['Inflación futura estimada','Es cuánto supones que subirán los precios cada año. Se usa para calcular qué compraría tu saldo futuro y cuánto aportar para una meta en dólares de hoy. No cambia el saldo nominal.'],
+  current:['Inflación actual','Es cuánto han subido los precios en los últimos 12 meses. Puedes escribir el dato publicado para tu país. Sirve de referencia y no se usa en el cálculo a menos que lo copies al campo de inflación futura.'],
+  goal:['Meta','Es el monto que quieres alcanzar a la edad final. La calculadora estima el aporte mensual necesario en cada escenario.'],
+  goalType:['Tipo de meta','Dólares futuros es la cifra que quieres ver en tu cuenta. Dólares de hoy mantiene el poder de compra de la meta: el saldo futuro necesario sube si estimas inflación positiva.'],
+  project:['Proyectar saldo','Tú eliges el aporte mensual. La app calcula cuánto podrías acumular empezando a cada edad.'],
+  solve:['Calcular aporte','Tú eliges la meta. La app calcula cuánto habría que poner cada mes para alcanzarla a la edad final.'],
+  nom:['Saldo futuro','Es la cantidad que verías en la cuenta a la edad final, sin descontar lo que hayan subido los precios.'],
+  real:['Dólares de hoy','Muestra lo que compraría ese saldo con los precios de la edad de inicio más temprana de los dos escenarios. Los dos se miden con esa misma referencia.'],
+  quick18:['Comparar con 18','Cambia la edad de inicio del escenario B a 18 años. No modifica el aporte, el rendimiento ni la inflación.'],
+  reset:['Ejemplo del video','Restablece el ejemplo de US$100 al mes, comparando empezar a los 12 o a los 25. Vuelve al 10% de rendimiento supuesto y al 3% de inflación futura de ejemplo.'],
+  useCurrent:['Copiar a la inflación futura','Usa el dato que escribiste en Inflación actual como supuesto futuro. Solo hazlo si quieres simular que esa misma tasa sigue durante todo el período.'],
+  chart:['Qué significan las barras','El amarillo es lo que aportaste y el verde es el crecimiento estimado. Si el saldo queda por debajo de los aportes, el tramo rayado representa la pérdida.'],
+  tab:['Tabla por edades','Muestra los saldos en distintas edades, con los mismos supuestos y la misma vista de dólares que elegiste arriba.'],
+  print:['Imprimir o guardar en PDF','Abre la pantalla de impresión de tu navegador. Puedes guardar los resultados como PDF sin crear una cuenta ni subir tus cifras.']
+ };
+ function attach(key, place, below, layout){
+  const [label,body]=copy[key];
+  const b=document.createElement('button');b.className='help-trigger';b.type='button';b.setAttribute('aria-label','Ayuda: '+label);b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ayuda-'+key);
+  const sign=document.createElement('span');sign.textContent='?';sign.setAttribute('aria-hidden','true');b.append(sign);
+  const tip=document.createElement('div');tip.id='ayuda-'+key;tip.className='help-box';tip.hidden=true;const p=document.createElement('p');p.textContent=body;tip.append(p);
+  if(layout){const wrap=document.createElement('div');wrap.className=layout;place.before(wrap);wrap.append(place,b);}else{place.after(b);}
+  below.after(tip);
+  function close(){b.setAttribute('aria-expanded','false');tip.hidden=true;tip.classList.remove('hover-help');tip.style.removeProperty('top');tip.style.removeProperty('left');if(active?.button===b)active=null;}
+  function open(mode){
+   active?.close(); active={button:b,mode,close};
+   if(mode==='hover'){
+    tip.classList.add('hover-help');
+    const rect=b.getBoundingClientRect();
+    const x=Math.max(12,Math.min(rect.left,document.documentElement.clientWidth-327));
+    tip.style.left=x+'px';tip.style.top=(rect.bottom+5)+'px';
+    tip.hidden=false;
+    if(rect.bottom+5+tip.offsetHeight>window.innerHeight-8)tip.style.top=Math.max(8,rect.top-5-tip.offsetHeight)+'px';
+   }else tip.hidden=false;
+   b.setAttribute('aria-expanded','true');
+  }
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!(active?.button===b&&active.mode==='press'))open('hover');});
+  b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&active?.button===b&&active.mode==='hover')close();});
+  b.addEventListener('click',e=>{
+   if(active?.button===b&&active.mode==='hover'&&e.detail>0)return;
+   if(active?.button===b&&active.mode==='press'){close();return;}
+   open('press');
+  });
+  b.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden){close();e.stopPropagation();}});
+
+ }
+ for(const key of ['a','b','end','months','monthly','goal','ret','inf','current']){
+  const label=q('label[for="'+key+'"]'); attach(key,label,label.closest('.labelrow'),'with-help');
+ }
+ const sel=q('#goalType');const selLabel=q('label[for=goalType]');const group=document.createElement('div');group.className='goal-label';selLabel.before(group);group.append(selLabel,sel);attach('goalType',selLabel,group);
+ for(const [field,val,key] of [['mode','project','project'],['mode','goal','solve'],['view','nom','nom'],['view','real','real']]){
+  const label=q('[name='+field+'][value='+val+']').closest('label'); const group=label.closest('.seg'); const pocket=group.nextElementSibling;
+  attach(key,label,group,'helpCell');
+ }
+ for(const key of ['quick18','reset','useCurrent','print']){
+  const btn=document.getElementById(key);attach(key,btn,btn.closest('.btns,.control'),'quick-pair');
+ }
+ const chart=q('#chart');const chartHead=document.createElement('div');chartHead.className='with-help';const lbl=document.createElement('strong');lbl.textContent='Qué muestran las barras';chart.before(chartHead);chartHead.append(lbl);attach('chart',lbl,chartHead);
+ const sum=q('summary');const table=q('.tablewrap');const tableHelp=document.createElement('div');tableHelp.className='with-help';const lead=document.createElement('span');lead.textContent='Cómo leer esta tabla';table.before(tableHelp);tableHelp.append(lead);attach('tab',lead,tableHelp);
+})();
+</script>
+</body>
+</html>

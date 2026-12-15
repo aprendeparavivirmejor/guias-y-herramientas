@@ -17,7 +17,7 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 <body>
 <div class="mast">
 <header><div class="wrap brand"><span class="mark" aria-hidden="true">A</span>Aprende para vivir mejor</div></header>
-<section class="wrap hero" aria-labelledby="titulo"><span class="over">Recursos del canal</span><h1 id="titulo">Guías y herramientas gratis</h1><p>Prepárate para una llamada o una consulta con tus preguntas a mano. Descarga el recurso que necesitas, sin crear una cuenta aquí.</p></section>
+<section class="wrap hero" aria-labelledby="titulo"><span class="over">Recursos del canal</span><h1 id="titulo">Guías y herramientas gratis</h1><p>Abre una calculadora o descarga una guía para tenerla a mano. Elige el recurso que necesitas, sin crear una cuenta.</p></section>
 </div>
 <main class="wrap" id="recursos">
 <div class="cards">
@@ -41,6 +41,12 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 <p>Una lista para llamar a tu plan, pedir un traspaso y saber qué revisar si ya recibiste el dinero. PDF gratis, sin registro.</p>
 <div class="action"><a class="button" data-download="401k" href="./Guia_gratis_401k_paso_a_paso.pdf" download>Descargar la guía (PDF)</a></div>
 </article>
+<article class="card" id="empiezo-hoy" aria-labelledby="tit-empiezo-hoy">
+<span class="tag">Inversión en familia · Calculadora</span>
+<h2 id="tit-empiezo-hoy">¿Y si empiezo hoy?</h2>
+<p>Compara edades de inicio, aportes mensuales e inflación. Prueba tus números sin crear una cuenta. Es una simulación, no una promesa de rendimiento.</p>
+<div class="action"><a class="button" href="./empiezo-hoy.html">Abrir calculadora</a><a class="alt" data-download="empiezo-hoy" href="./empiezo-hoy.html" download>Descargar HTML</a></div>
+</article>
 </div>
 <details class="instructions"><summary>Cómo abrir el archivo descargado</summary><p>Las apps se descargan como archivos HTML; la guía 401(k) se abre como PDF. En computadora, para abrir una app, abre la carpeta Descargas y ábrelo en Chrome o Edge. En el teléfono, busca el archivo en Descargas y ábrelo en el navegador si tu dispositivo lo permite.</p><p><strong>Tus notas se quedan en tu dispositivo.</strong> Las apps no envían lo que escribes a Drive, al canal ni al Seguro Social. Son herramientas educativas, no sustituyen una consulta profesional.</p></details>
 </main>
@@ -48,9 +54,9 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
-  const apps = ['seguro-social','menopausia','401k'];
+  const apps = ['seguro-social','menopausia','401k','empiezo-hoy'];
   const placements = ['descripcion','comentario'];
-  const ref = ['medicare','menopausia','401k'].includes(params.get('video')) ? params.get('video') : 'directo';
+  const ref = ['medicare','menopausia','401k','empiezo-hoy'].includes(params.get('video')) ? params.get('video') : 'directo';
   const placement = placements.includes(params.get('origen')) ? params.get('origen') : 'directo';
   const app = apps.includes(params.get('app')) ? params.get('app') : null;
   const cards = document.querySelector('.cards');
@@ -75,4 +81,3 @@ main{padding:1.75rem 0 3rem}.cards{display:grid;gap:1rem;grid-template-columns:r
 </script>
 </body>
 </html>
-
